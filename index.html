@@ -637,43 +637,108 @@
         .modal-box {
             background: #ffffff;
             border-radius: 16px;
-            max-width: 420px;
+            max-width: 450px;
             width: 100%;
             padding: 26px 24px;
             box-shadow: 0 20px 50px rgba(20, 43, 40, 0.25);
-            text-align: center;
+            text-align: left;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         .modal-box h3 {
             font-size: 19px;
             font-weight: 800;
             color: var(--primary-dark);
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
-        .modal-box p {
-            font-size: 14px;
+        .modal-sub {
+            font-size: 13.5px;
             color: var(--text-muted);
-            margin-bottom: 20px;
         }
 
-        .modal-phone {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--accent-red);
-            margin-bottom: 18px;
+        .modal-x {
+            background: #eef3f2;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            font-size: 16px;
+            color: var(--text-dark);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .modal-x:hover { background: #dce7e5; }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
             display: block;
-            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            font-family: var(--font-brand);
+            font-size: 14px;
+            color: var(--text-dark);
+            background: #ffffff;
+            transition: border-color 0.15s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-status {
+            font-size: 13px;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .form-status.error {
+            display: block;
+            background: #fdecec;
+            color: var(--accent-red);
+            border: 1px solid #f2b8b5;
+        }
+
+        .form-status.success {
+            display: block;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
         }
 
         .modal-actions {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-top: 6px;
         }
 
         .modal-close {
             margin-top: 12px;
+            width: 100%;
             background: none;
             border: none;
             color: var(--text-muted);
@@ -681,6 +746,7 @@
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
+            text-align: center;
         }
         .modal-close:hover { color: var(--text-dark); }
 
@@ -930,8 +996,9 @@
                     <p>Liên hệ trực tiếp Hotline / Zalo <strong>0834092901</strong> để trao đổi nhanh 24/7 và nhận báo giá đúng theo case.</p>
                 </div>
                 <div class="cta-btns">
-                    <a class="btn btn-coral" href="tel:0834092901">📞 Gọi 0834092901</a>
-                    <a class="btn btn-ghost-light" href="https://zalo.me/0834092901" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo Tư Vấn</a>
+                    <button class="btn btn-coral" type="button" onclick="openContactModal('Tư Vấn Tài Chính')">📝 Đăng Ký Tư Vấn</button>
+                    <a class="btn btn-ghost-light" href="tel:0834092901">📞 Gọi 0834092901</a>
+                    <a class="btn btn-ghost-light" href="https://zalo.me/0834092901" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo</a>
                 </div>
             </div>
         </div>
@@ -972,17 +1039,51 @@
 
 </div>
 
-<!-- Contact Modal -->
+<!-- Registration Modal -->
 <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleBackdropClick(event)">
     <div class="modal-box">
-        <h3 id="modal-title">Đăng ký tư vấn</h3>
-        <p id="modal-desc">Bạn đã chọn dịch vụ. Liên hệ ngay Hotline / Zalo để được hỗ trợ 24/7.</p>
-        <a class="modal-phone" href="tel:0834092901">📞 0834092901</a>
-        <div class="modal-actions">
-            <a class="btn btn-primary" href="tel:0834092901">Gọi Ngay Tư Vấn</a>
-            <a class="btn btn-outline" href="https://zalo.me/0834092901" target="_blank" rel="noopener noreferrer">Nhắn Tin Qua Zalo</a>
+        <div class="modal-header">
+            <div>
+                <h3 id="modal-title">Thông Tin Đăng Ký Tư Vấn</h3>
+                <p class="modal-sub" id="modal-desc">Điền thông tin bên dưới, chuyên viên MA Khởi nghiệp sẽ liên hệ tư vấn ngay.</p>
+            </div>
+            <button type="button" class="modal-x" aria-label="Đóng" onclick="closeContactModal()">✕</button>
         </div>
-        <button class="modal-close" onclick="closeContactModal()">Đóng</button>
+
+        <form id="register-form" onsubmit="submitRegisterForm(event)">
+            <div class="form-group">
+                <label for="reg-name">Họ và tên *</label>
+                <input type="text" id="reg-name" class="form-control" required placeholder="Nhập họ tên của bạn">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-phone">Số điện thoại liên lạc *</label>
+                <input type="tel" id="reg-phone" class="form-control" required placeholder="Ví dụ: 0834092901">
+            </div>
+
+            <div class="form-group">
+                <label for="reg-topic">Mục muốn tư vấn *</label>
+                <select id="reg-topic" class="form-control" required>
+                    <option value="Gói Khởi Nghiệp">Thành lập DN - Gói Khởi Nghiệp (1.990.000đ)</option>
+                    <option value="Gói Trọn Gói VIP">Thành lập DN - Gói Trọn Gói VIP (3.990.000đ)</option>
+                    <option value="Gói Diamond VIP">Thành lập DN - Gói Diamond VIP (6.990.000đ)</option>
+                    <option value="Gói HKD Cơ Bản">Hộ Kinh Doanh - Gói Cơ Bản (1.490.000đ)</option>
+                    <option value="Gói HKD Trọn Gói VIP">Hộ Kinh Doanh - Gói Trọn Gói VIP (2.490.000đ)</option>
+                    <option value="Giấy Phép Con / Thay Đổi / Tạm Ngừng / Giải Thể">Giấy phép con / Thay đổi / Tạm ngừng / Giải thể</option>
+                    <option value="Tư Vấn Tài Chính">Tư Vấn Tài Chính (Báo giá theo từng case)</option>
+                    <option value="Tư vấn dịch vụ khác">Tư vấn dịch vụ khác</option>
+                </select>
+            </div>
+
+            <div id="form-status" class="form-status"></div>
+
+            <div class="modal-actions">
+                <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width: 100%;">Gửi Thông Tin Đăng Ký</button>
+                <a id="zalo-fallback-btn" class="btn btn-outline" href="https://zalo.me/0834092901" target="_blank" rel="noopener noreferrer" style="display: none; width: 100%;" onclick="copyRegToZalo()">💬 Mở Zalo &amp; Dán Thông Tin (0834092901)</a>
+            </div>
+        </form>
+
+        <button type="button" class="modal-close" onclick="closeContactModal()">Đóng</button>
     </div>
 </div>
 
@@ -998,9 +1099,26 @@
     }
 
     function openContactModal(packageName) {
-        document.getElementById('modal-title').textContent = packageName;
-        document.getElementById('modal-desc').textContent = 'Bạn đã chọn ' + packageName + '. Liên hệ Hotline / Zalo bên dưới để được tư vấn và tiến hành nhanh chóng.';
+        const topicSelect = document.getElementById('reg-topic');
+        const statusEl = document.getElementById('form-status');
+        const zaloBtn = document.getElementById('zalo-fallback-btn');
+        const submitBtn = document.getElementById('reg-submit-btn');
+
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+        zaloBtn.style.display = 'none';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Gửi Thông Tin Đăng Ký';
+
+        if (packageName) {
+            const matched = Array.from(topicSelect.options).find(opt => opt.value === packageName);
+            if (matched) {
+                topicSelect.value = matched.value;
+            }
+        }
+
         document.getElementById('contact-modal').classList.add('open');
+        setTimeout(() => document.getElementById('reg-name').focus(), 50);
     }
 
     function closeContactModal() {
@@ -1010,6 +1128,61 @@
     function handleBackdropClick(e) {
         if (e.target.id === 'contact-modal') {
             closeContactModal();
+        }
+    }
+
+    function buildSummaryText() {
+        const name = document.getElementById('reg-name').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const topic = document.getElementById('reg-topic').value;
+        return `Đăng ký tư vấn MA Khởi nghiệp:\n- Họ tên: ${name}\n- SĐT: ${phone}\n- Mục tư vấn: ${topic}`;
+    }
+
+    function copyRegToZalo() {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(buildSummaryText()).catch(() => {});
+        }
+    }
+
+    async function submitRegisterForm(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('reg-name').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const topic = document.getElementById('reg-topic').value;
+        const statusEl = document.getElementById('form-status');
+        const submitBtn = document.getElementById('reg-submit-btn');
+        const zaloBtn = document.getElementById('zalo-fallback-btn');
+
+        statusEl.className = 'form-status';
+        statusEl.textContent = '';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang gửi thông tin...';
+
+        try {
+            const res = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone, topic })
+            });
+
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && data.ok) {
+                statusEl.className = 'form-status success';
+                statusEl.textContent = '✅ Đã gửi đăng ký thành công! Chuyên viên MA Khởi nghiệp sẽ liên hệ qua số ' + phone + ' sớm nhất.';
+                zaloBtn.style.display = 'inline-flex';
+                submitBtn.textContent = 'Đã Gửi Thành Công ✓';
+            } else {
+                throw new Error(data.error || 'SEND_FAILED');
+            }
+        } catch (err) {
+            copyRegToZalo();
+            statusEl.className = 'form-status error';
+            statusEl.textContent = 'Chưa gửi tự động được qua hệ thống. Nội dung đã được sao chép, bạn bấm nút bên dưới để nhắn thẳng qua Zalo 0834092901 nhé!';
+            zaloBtn.style.display = 'inline-flex';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Thử Gửi Lại';
         }
     }
 
