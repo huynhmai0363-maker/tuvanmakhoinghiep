@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+=====================================================================
+ MA STARTUP ADVISORY - LANDING PAGE (1 file, không cần build)
+ Chạy trên Vercel: đặt file này tên index.html vào thư mục, đẩy lên GitHub
+ hoặc kéo thả thư mục vào vercel.com/new. Không cần cài đặt gì thêm.
+
+ CHỖ CẦN THAY (tìm các dấu hiệu sau trong file):
+   [1] "THAY MÀU THƯƠNG HIỆU"  - 3 màu của cả trang (CSS, đầu file)
+   [2] "THAY LOGO"             - logo trên thanh trên cùng và favicon
+   [3] "THAY THÔNG TIN LIÊN HỆ" - số điện thoại, link Zalo, tên (cuối file)
+   [4] "THAY DỮ LIỆU"          - giá, lợi ích, so sánh, hỏi đáp (phần nội dung)
+=====================================================================
+-->
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MA Startup Advisory | Thành lập doanh nghiệp, báo giá rõ ràng</title>
+<meta name="description" content="Tư vấn thành lập hộ kinh doanh và doanh nghiệp, giá niêm yết từng khoản, nộp thay hồ sơ. Nhận báo giá qua Zalo.">
+<meta property="og:title" content="MA Startup Advisory | Thành lập doanh nghiệp, báo giá rõ ràng">
+<meta property="og:description" content="Giá niêm yết từng khoản, nộp thay hồ sơ, đồng hành sau khi có giấy phép.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E4F4A">
+<!-- THAY LOGO: favicon (SVG nhúng sẵn, không bị lỗi 404). Đổi màu trong chuỗi %23 nếu đổi màu thương hiệu. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 100' fill='none' stroke-width='9'%3E%3Cpath d='M12 80V22L34 54L56 22V80' stroke='%230E4F4A'/%3E%3Cpath d='M56 82L76 22L96 82' stroke='%230E4F4A'/%3E%3C/svg%3E">
+<meta name="claude:search" content="Trang giới thiệu dịch vụ tư vấn thành lập hộ kinh doanh và doanh nghiệp của MA Startup Advisory, có giá niêm yết, so sánh trước và sau, hỏi đáp và form nhận báo giá qua Zalo. Nền giấy kem, chữ xanh mực, một màu nhấn đỏ con dấu, giống một tờ biên lai.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Newsreader:opsz,wght@6..72,500;600&display=swap"><style>
+/* === THAY MÀU THƯƠNG HIỆU ===
+   --nen: màu nền | --chu: màu chữ | --nhan: màu nhấn duy nhất (nút chính, nhãn, dấu).
+   Giữ đúng 3 màu để trang nhất quán. Bản tối ở ngay dưới, đổi cùng lúc. */
+:root{--nen:#F5F0E6;--chu:#0E4F4A;--nhan:#B3261E;--line:rgba(14,79,74,.35);--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:80px;--r:4px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--nen:#0E4F4A;--chu:#F5F0E6;--nhan:#F08A80;--line:rgba(245,240,230,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--nen:#0E4F4A;--chu:#F5F0E6;--nhan:#F08A80;--line:rgba(245,240,230,.35);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);scroll-behavior:smooth;max-width:100%;overflow-x:hidden}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:400 17px/1.65 'Be Vietnam Pro',system-ui,sans-serif;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nen);z-index:10}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}section{padding:var(--s7) 0}
+.sf{font-family:'Newsreader',Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,7vw,60px)}h2{font-size:clamp(28px,4.5vw,38px)}h3{font-size:24px}
+.lab{font:600 12px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--nhan);margin-bottom:12px}.sm{font-size:15px;opacity:.78}
+.btn,.b2{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s4);border-radius:var(--r);font:600 16px 'Be Vietnam Pro',sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .08s}
+.btn{background:var(--nhan);color:var(--nen);border:1.5px solid var(--nhan)}.btn:hover{background:var(--chu);border-color:var(--chu);color:var(--nen)}
+.b2{background:transparent;color:var(--chu);border:1.5px solid var(--chu)}.b2:hover{background:var(--chu);color:var(--nen)}
+.btn:active,.b2:active{transform:translateY(1px);box-shadow:inset 0 0 0 2px var(--nhan)}
+:is(a,button,input,select,summary):focus-visible{outline:2px solid var(--nhan);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--nen);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:var(--s4);min-height:64px}.hd .lg{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--chu)}
+.nv{display:none;gap:var(--s4);align-items:center}.nv a{color:var(--chu);text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}.nv a:hover{color:var(--nhan)}
+.mb{width:48px;height:48px;border:1.5px solid var(--chu);background:transparent;color:var(--chu);border-radius:var(--r);font-size:22px;cursor:pointer}
+.mp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}.mp>div{overflow:hidden}.mp.open{grid-template-rows:1fr}.mp a{display:flex;align-items:center;min-height:52px;color:var(--chu);text-decoration:none;font-weight:600;border-top:1px solid var(--line)}
+@media(min-width:860px){.nv{display:flex}.mb,.mp{display:none}}
+.hero{display:grid;gap:var(--s5);padding:var(--s6) 0 var(--s7)}.hero p{max-width:540px;margin:var(--s4) 0}.hero .btn{width:100%}@media(min-width:600px){.hero .btn{width:auto}}
+.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1.5px solid var(--chu)}.pf>div{padding:var(--s4) 0;border-bottom:1px solid var(--line)}@media(min-width:700px){.pf>div{padding:var(--s4);border-left:1px solid var(--line)}.pf>div:first-child{border-left:0;padding-left:0}}
+.num{font-size:clamp(34px,5vw,46px)}.ph{border:2px dashed var(--line);padding:var(--s3)!important}
+.bn{display:grid;gap:16px;grid-template-columns:repeat(6,1fr);margin-top:var(--s5)}.bn>div{grid-column:span 6;border:1.5px solid var(--chu);padding:var(--s5);transition:transform .2s,border-color .2s}.bn>div:hover{transform:translateY(-3px);border-color:var(--nhan)}
+@media(min-width:760px){.t1{grid-column:span 4!important}.t2{grid-column:span 2!important}}
+.tabs{display:flex;gap:8px;margin:var(--s5) 0 var(--s4)}.tb{flex:1;min-height:52px;border:1.5px solid var(--chu);background:transparent;color:var(--chu);border-radius:var(--r);font:600 16px 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:background .2s,color .2s}.tb[aria-selected=true]{background:var(--chu);color:var(--nen)}@media(min-width:600px){.tb{flex:0 0 220px}}
+.pn{display:none}.pn.on{display:block;animation:fi .3s ease}@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.r{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.r>div{padding:var(--s4) var(--s3) var(--s4) 0}.r>div+div{font-weight:600;padding-left:var(--s3);border-left:2px solid var(--nhan)}
+@media(max-width:640px){.r{grid-template-columns:1fr;padding:var(--s3) 0}.r>div,.r>div+div{padding:8px 0 8px 14px;border-left:2px solid var(--line)}.r>div+div{border-color:var(--nhan)}.r>div::before{content:attr(data-l);display:block;font:600 12px/1 'Be Vietnam Pro';letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px}}
+.sr{width:100%;min-height:52px;border:1.5px solid var(--chu);background:transparent;color:var(--chu);border-radius:var(--r);padding:0 16px;font:400 16px 'Be Vietnam Pro',sans-serif;margin:var(--s4) 0 var(--s3)}
+.fq{border-top:1px solid var(--line)}.fb{width:100%;min-height:60px;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;background:none;border:0;color:var(--chu);font:600 17px 'Be Vietnam Pro',sans-serif;cursor:pointer;padding:12px 0}.fb:hover span{color:var(--nhan)}.fb b{font-size:24px;transition:transform .25s}.fb[aria-expanded=true] b{transform:rotate(45deg)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.fa>div{overflow:hidden}.fa p{margin:0 0 var(--s4)}.fq.open .fa{grid-template-rows:1fr}.fq.hide{display:none}
+.em{display:none;border:2px dashed var(--line);padding:var(--s5);text-align:center}.em.on{display:block}.em .b2{margin-top:12px}
+.cta{background:var(--chu);color:var(--nen);--nen:#F5F0E6}.cta .in{display:grid;gap:var(--s4);justify-items:start}.cta .btn{border-color:var(--nhan)}
+footer{padding:var(--s5) 0;font-size:14px;border-top:1px solid var(--line)}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(14,40,38,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}.ov.on{opacity:1;pointer-events:auto}
+.dl{background:var(--nen);width:100%;max-width:480px;max-height:92dvh;overflow:auto;padding:var(--s5) 20px calc(var(--s5) + env(safe-area-inset-bottom,0px));border-radius:var(--r) var(--r) 0 0;transform:translateY(24px);transition:transform .25s}.ov.on .dl{transform:none}
+@media(min-width:600px){.ov{align-items:center}.dl{border-radius:var(--r)}}
+.dl label{display:block;font-weight:600;font-size:15px;margin:var(--s3) 0 6px}.dl input,.dl select{width:100%;min-height:52px;border:1.5px solid var(--chu);background:transparent;color:var(--chu);border-radius:var(--r);padding:0 14px;font:400 16px 'Be Vietnam Pro',sans-serif}.er{color:var(--nhan);font-size:14px;min-height:20px;margin:6px 0}
+.ac{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s4)}.ac>*{flex:1 1 140px}
+#ok{display:none}.dl.done #ok{display:block}.dl.done #fm{display:none}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);background:var(--chu);color:var(--nen);padding:14px 20px;border-radius:var(--r);border-left:4px solid var(--nhan);font-size:15px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:.25s;z-index:40}#ts.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;gap:var(--s7);align-items:center;padding:var(--s7) 0}}
+.rec{border:1.5px solid var(--chu);padding:var(--s5) 28px var(--s4);position:relative;margin-top:var(--s4)}.rl{display:flex;gap:10px;align-items:baseline;padding:10px 0;font-size:16px}.rl i{flex:1;border-bottom:2px dotted var(--line);min-width:16px}.rl b{font-size:22px}.rt{border-top:1.5px solid var(--chu);margin-top:var(--s3);padding-top:var(--s3);font-size:14px;opacity:.78}
+.stamp{position:absolute;right:-6px;top:-34px;width:96px;height:96px;border-radius:50%;border:3px double var(--nhan);color:var(--nhan);background:var(--nen);display:flex;align-items:center;justify-content:center;text-align:center;font:700 12px/1.25 'Be Vietnam Pro',sans-serif;letter-spacing:.06em;transform:rotate(-10deg)}
+.no{display:block;font:600 13px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;color:var(--nhan);margin-bottom:var(--s5)}.bn .t2{background:var(--chu);color:var(--nen);border-color:var(--chu)}.bn .t2 .no{color:inherit;opacity:.7}.bn h3{font-size:clamp(26px,3.4vw,34px)}@media(min-width:760px){.bn>div{min-height:230px}}
+.rh{display:grid;grid-template-columns:1fr 1fr;font:600 12px 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding-bottom:12px}.rh div+div{padding-left:var(--s3);color:var(--nhan)}.r>div:first-child{opacity:.62;text-decoration:line-through;text-decoration-thickness:1px}@media(max-width:640px){.rh{display:none}}@media(min-width:641px){.r>div+div::before{content:"✓  ";color:var(--nhan)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="in"><div class="hd"><!-- THAY LOGO: biểu tượng SVG bên dưới + chữ "MA / Startup Advisory". Thay bằng <img src="logo.svg" alt="Tên của bạn" height="40"> nếu có file logo (để file cạnh index.html). -->
+<a class="lg" href="#top"><svg width="40" viewBox="0 0 108 100" fill="none" stroke-width="9" stroke-miterlimit="10"><defs><clipPath id="c"><rect width="108" height="80"/></clipPath></defs><g clip-path="url(#c)"><path d="M62 62H90" style="stroke:var(--nhan)"/><path d="M12 80V22L34 54L56 22V80" stroke="currentColor"/><path d="M56 82L76 22L96 82" stroke="currentColor"/></g></svg><span><span class="sf" style="font-size:22px;display:block">MA</span><span class="lab" style="font-size:10px;letter-spacing:.2em;margin:0;color:inherit">Startup Advisory</span></span></a>
+<nav class="nv"><a href="#loi-ich">Lợi ích</a><a href="#so-sanh">So sánh</a><a href="#hoi-dap">Hỏi đáp</a><button class="btn" data-open style="min-height:44px">Nhận báo giá</button></nav><button class="mb" id="mb" aria-expanded="false" aria-label="Mở menu">☰</button></div>
+<div class="mp" id="mp"><div><a href="#loi-ich">Lợi ích</a><a href="#so-sanh">So sánh</a><a href="#hoi-dap">Hỏi đáp</a><div style="padding:12px 0 16px"><button class="btn" data-open style="width:100%">Nhận báo giá</button></div></div></div></div></header>
+<main id="top"><div class="in"><div class="hero"><div><div class="lab">Tư vấn thành lập doanh nghiệp</div><h1 class="sf">Có giấy phép kinh doanh, biết giá từng khoản ngay từ đầu.</h1><p>Từ 1.490.000đ. Dự kiến 7 ngày nếu hồ sơ đầy đủ.</p><button class="btn" data-open>Nhận báo giá qua Zalo</button></div><aside class="rec" aria-label="Phiếu báo giá mẫu"><div class="stamp">GIÁ<br>NIÊM YẾT</div><div class="lab">Phiếu báo giá mẫu</div><div class="rl"><span>Hộ kinh doanh cơ bản</span><i></i><b class="sf">1.490.000đ</b></div><div class="rl"><span>Lệ phí nhà nước</span><i></i><span>ghi riêng</span></div><div class="rl"><span>Khoản ngoài gói</span><i></i><span>báo trước</span></div><div class="rt">Bạn thấy đủ các khoản trước khi đồng ý.</div></aside></div>
+<!-- THAY DỮ LIỆU: số liệu/giá niêm yết ở đầu trang. Chỉ ghi số có thật. Khi có số hồ sơ đã bàn giao, thêm 1 ô <div> cùng kiểu. -->
+<div class="pf"><div><div class="sf num">1.490.000đ</div><div class="sm">Hộ kinh doanh, giá khởi điểm</div></div><div><div class="sf num">1.990.000đ</div><div class="sm">Doanh nghiệp, giá khởi điểm</div></div><div><div class="sf num">~7 ngày</div><div class="sm">Dự kiến khi hồ sơ đầy đủ</div></div><!-- Khi có số liệu thật (số hồ sơ đã bàn giao), thêm một ô ở đây --></div></div>
+<!-- THAY DỮ LIỆU: 3 lợi ích (ô 01, 02, 03). Sửa chữ trực tiếp, giữ nguyên thẻ HTML. -->
+<section id="loi-ich"><div class="in"><div class="lab">01 — Lợi ích</div><h2 class="sf">Làm thủ tục mà không phải đoán</h2><div class="bn"><div class="t1"><span class="no">01</span><h3 class="sf">Giá niêm yết từng khoản</h3><p style="margin:12px 0 0;max-width:460px">Đã gồm gì, chưa gồm gì, ghi rõ từng dòng.</p></div><div class="t2"><span class="no">02</span><h3 class="sf">Nộp thay</h3><p style="margin:12px 0 0">Gửi giấy tờ qua Zalo, mình lo phần còn lại.</p></div><div class="t3" style="grid-column:span 6"><span class="no">03</span><h3 class="sf">Đồng hành sau khi có giấy phép</h3><p style="margin:12px 0 0;max-width:620px">Kê khai thuế · hóa đơn điện tử · chữ ký số</p></div></div></div></section>
+<!-- THAY DỮ LIỆU: bảng Trước/Sau. Mỗi dòng là một <div class="r"> gồm 2 ô: "Tự làm" và "Cùng MA". Có 2 tab: p-hkd (hộ kinh doanh) và p-cty (công ty). -->
+<section id="so-sanh" style="border-top:1.5px solid var(--chu)"><div class="in"><div class="lab">02 — Trước và sau</div><h2 class="sf">Tự làm và làm cùng MA</h2><div class="tabs" role="tablist"><button class="tb" role="tab" aria-selected="true" data-t="hkd">Hộ kinh doanh</button><button class="tb" role="tab" aria-selected="false" data-t="cty">Công ty</button></div><div class="rh"><div>Tự làm</div><div>Cùng MA</div></div><div class="pn on" id="p-hkd"><div class="r"><div data-l="Tự làm">Không biết nộp hồ sơ ở đâu, mất công đi lại</div><div data-l="Cùng MA">Gửi ảnh giấy tờ qua Zalo, MA nộp thay</div></div><div class="r"><div data-l="Tự làm">Bị trả hồ sơ vì thiếu giấy</div><div data-l="Cùng MA">Hồ sơ được rà trước khi nộp</div></div><div class="r"><div data-l="Tự làm">Không rõ tổng chi phí</div><div data-l="Cùng MA">Bảng giá từng khoản trước khi làm</div></div></div><div class="pn" id="p-cty"><div class="r"><div data-l="Tự làm">Đặt tên xong mới biết bị trùng</div><div data-l="Cùng MA">Tra tên trước khi làm hồ sơ</div></div><div class="r"><div data-l="Tự làm">Không biết việc phải làm sau khi thành lập</div><div data-l="Cùng MA">Được hướng dẫn thuế, hóa đơn điện tử, chữ ký số</div></div><div class="r"><div data-l="Tự làm">Phát sinh chi phí bất ngờ</div><div data-l="Cùng MA">Khoản ngoài gói được báo trước</div></div></div><div style="border-top:1px solid var(--line)"></div></div></section>
+<!-- THAY DỮ LIỆU: hỏi đáp. Mỗi câu là một <div class="fq">: sửa câu hỏi trong <span>, câu trả lời trong <p>. Ô tìm kiếm tự lấy chữ từ chính nội dung này. -->
+<section id="hoi-dap" style="border-top:1.5px solid var(--chu)"><div class="in"><div class="lab">03 — Hỏi đáp</div><h2 class="sf">Câu hỏi hay gặp</h2><input class="sr" id="sr" type="search" placeholder="Tìm câu hỏi, ví dụ: thuế, địa chỉ" aria-label="Tìm câu hỏi"><div id="fl"><div class="fq"><button class="fb" aria-expanded="false"><span>Giá niêm yết đã gồm những gì?</span><b>+</b></button><div class="fa"><div><p>Mỗi gói ghi rõ phần đã gồm và chưa gồm. Lệ phí nhà nước được ghi riêng, khoản nào ngoài gói đều báo trước khi bạn đồng ý.</p></div></div></div><div class="fq"><button class="fb" aria-expanded="false"><span>Làm mất bao lâu?</span><b>+</b></button><div class="fa"><div><p>Dự kiến khoảng 7 ngày nếu hồ sơ đầy đủ. Giấy phép con tùy loại và tùy hồ sơ, mình báo cụ thể sau khi xem thông tin.</p></div></div></div><div class="fq"><button class="fb" aria-expanded="false"><span>Mình chưa có địa chỉ kinh doanh thì sao?</span><b>+</b></button><div class="fa"><div><p>Cứ nhắn mình bạn kinh doanh online hay có cửa hàng, nhà đang ở thuộc loại nào. Mình tư vấn hướng phù hợp quy định trước khi làm.</p></div></div></div><div class="fq"><button class="fb" aria-expanded="false"><span>Nên mở hộ kinh doanh hay công ty?</span><b>+</b></button><div class="fa"><div><p>Quy mô nhỏ, bán lẻ, quán nhỏ thường chọn hộ kinh doanh. Cần xuất hóa đơn cho doanh nghiệp, gọi vốn hoặc tách tài sản thì cân nhắc công ty.</p></div></div></div><div class="fq"><button class="fb" aria-expanded="false"><span>Mở xong có phải kê khai thuế ngay không?</span><b>+</b></button><div class="fa"><div><p>Có kỳ kê khai theo quy định, kể cả khi chưa phát sinh doanh thu. Mình hướng dẫn việc cần làm tiếp sau khi có giấy phép.</p></div></div></div><div style="border-top:1px solid var(--line)"></div></div><div class="em" id="em"><h3 class="sf">Chưa có câu hỏi khớp</h3><p class="sm" style="margin:8px 0">Thử từ khóa khác, hoặc nhắn Zalo để mình trả lời trực tiếp.</p><button class="b2" id="cl">Xóa tìm kiếm</button></div></div></section></main>
+<section class="cta"><div class="in"><h2 class="sf">Gửi nhu cầu, nhận báo giá từng khoản.</h2><p style="margin:0;opacity:.85">Zalo, điện thoại: <span class="js-phone">0834092901</span></p><button class="btn" data-open>Nhận báo giá qua Zalo</button></div></section>
+<footer><div class="in sm">© MA Startup Advisory · Giá tham khảo, báo chính thức sau khi xem hồ sơ.</div></footer>
+<div class="ov" id="ov" aria-hidden="true"><div class="dl" id="dl" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 class="sf" id="dt" style="font-size:28px">Nhận báo giá</h2>
+<form id="fm" novalidate><label for="ten">Tên của bạn</label><input id="ten" autocomplete="name"><label for="sdt">Số điện thoại hoặc Zalo</label><input id="sdt" type="tel" inputmode="tel" autocomplete="tel"><label for="nc">Bạn cần</label><select id="nc"><option>Mở hộ kinh doanh</option><option>Thành lập công ty</option><option>Giấy phép con</option><option>Tư vấn tài chính</option></select><div class="er" id="er" role="alert"></div><div class="ac"><button type="button" class="b2" id="x">Đóng</button><button class="btn">Soạn tin nhắn</button></div></form>
+<div id="ok"><p>Nội dung đã soạn sẵn. Bấm mở Zalo rồi dán để gửi.</p><p class="sm" id="pv" style="border-left:2px solid var(--nhan);padding-left:12px"></p><div class="ac"><button class="b2" id="x2">Đóng</button><a class="btn" id="zl" href="https://zalo.me/0834092901" target="_blank" rel="noopener">Mở Zalo</a></div></div></div></div>
+<div id="ts" role="status" aria-live="polite"></div>
+<script>
+/* === THAY THÔNG TIN LIÊN HỆ === */
+var CONFIG={short:"MA",phone:"0834092901",zalo:"https://zalo.me/0834092901"};
+/* ================================ */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function toast(m){var t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},3400)}
+var mb=$("#mb"),mp=$("#mp");mb.onclick=function(){var o=mp.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕":"☰"};
+$$("#mp a").forEach(function(a){a.onclick=function(){mp.classList.remove("open");mb.textContent="☰";mb.setAttribute("aria-expanded","false")}});
+var ov=$("#ov"),dl=$("#dl"),last;
+function op(){last=document.activeElement;dl.classList.remove("done");ov.classList.add("on");ov.setAttribute("aria-hidden","false");setTimeout(function(){$("#ten").focus()},150)}
+function cl(){ov.classList.remove("on");ov.setAttribute("aria-hidden","true");if(last)last.focus()}
+$$("[data-open]").forEach(function(b){b.onclick=op});$("#x").onclick=cl;$("#x2").onclick=cl;ov.onclick=function(e){if(e.target===ov)cl()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))cl()});
+$("#fm").onsubmit=function(e){e.preventDefault();var n=$("#ten").value.trim(),p=$("#sdt").value.replace(/[\s.-]/g,""),er=$("#er");
+if(!n){er.textContent="Bạn cho mình biết tên nhé.";$("#ten").focus();return}
+if(!/^(0|\+84)\d{9,10}$/.test(p)){er.textContent="Số điện thoại chưa đúng, kiểm tra lại giúp mình.";$("#sdt").focus();return}
+er.textContent="";var tx="Chào "+CONFIG.short+", mình là "+n+", số "+p+". Mình cần: "+$("#nc").value+". Nhờ báo giá giúp mình.";
+$("#pv").textContent=tx;dl.classList.add("done");
+try{navigator.clipboard.writeText(tx).then(function(){toast("Đã sao chép nội dung. Dán vào Zalo để gửi.")},function(){toast("Đã soạn xong. Hãy chép nội dung rồi gửi qua Zalo.")})}catch(x){toast("Đã soạn xong. Hãy chép nội dung rồi gửi qua Zalo.")}};
+$$(".js-phone").forEach(function(e){e.textContent=CONFIG.phone});$("#zl").href=CONFIG.zalo;
+$$(".tb").forEach(function(b){b.onclick=function(){$$(".tb").forEach(function(x){x.setAttribute("aria-selected",x===b)});$$(".pn").forEach(function(p){p.classList.remove("on")});var p=$("#p-"+b.dataset.t);void p.offsetWidth;p.classList.add("on")}});
+$$(".fb").forEach(function(b){b.onclick=function(){var q=b.parentNode,o=q.classList.toggle("open");b.setAttribute("aria-expanded",o)}});
+function nm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+function sf(){var v=nm($("#sr").value.trim()),c=0;$$(".fq").forEach(function(q){var h=v&&nm(q.textContent).indexOf(v)<0;q.classList.toggle("hide",h);if(!h)c++});$("#em").classList.toggle("on",c===0)}
+$("#sr").oninput=sf;$("#cl").onclick=function(){$("#sr").value="";sf();$("#sr").focus()};
+</script></body></html>
